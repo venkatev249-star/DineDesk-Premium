@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #173d32;
+  --color-forest-dark: #102a22;
+  --color-forest-light: #225445;
+  --color-ivory: #f8f6f0;
+  --color-beige: #eae4d8;
+  --color-beige-dark: #d9d0be;
+  --color-gold: #b89b62;
+  --color-gold-light: #cbb383;
+  --color-gold-dark: #967c48;
+  --color-charcoal: #242722;
+  --color-muted: #5e6258;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Editorial subtle animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Custom hairline divider with muted gold accent */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(184, 155, 98, 0.55),
+    transparent
+  );
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f6f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc6b4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b89b62;
+}
